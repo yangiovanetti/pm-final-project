@@ -1,11 +1,11 @@
 # Strategic Discovery Map
 
-> **Module 1 · Lab 1.** Repo file `01-product-thinking/strategic-map.md` — part of your submission.
-> Do the lab in the **Module 1 · Exercise 1 Guide** (linked from the Module 1 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
-> It's the discovery groundwork behind your `problem-hook.md`.
+> **Module 1 · Lab 1.** Completed using the supplied Strategic Discovery Map template, Module 1 problem hook, Module 2 AI synthesis, and the strategic map developed from that feedback.
 
 ## Responses
 
-- **Feature with no strategic answer (why is this a 12-week priority?):** _(not filled in)_
-- **Feature that looks "correct" but has zero strategic weight:** _(not filled in)_
-- **V3 vs your Step 1 baseline — what changed, and was it your PM knowledge that forced usefulness?:** _(not filled in)_
+- **Feature with no strategic answer (why is this a 12-week priority?):** A broad initiative to make RouteLogic Velocity “faster and easier to use” has no sufficiently specific strategic answer on its own. The source feedback supports a sharper rationale: protect dependable frontline execution by addressing route loss and delayed dispatch changes (reassignments can take 8–15 minutes to reach drivers), which push teams toward paper, calls, and messaging and put adoption and renewal confidence at risk. Treat any 12-week initiative as a priority only if it directly addresses those evidenced problems; the supplied documents do not specify an actual feature or 12-week plan.
+
+- **Feature that looks "correct" but has zero strategic weight:** Reopening the onboarding tutorial is a plausible usability improvement, but it is listed as low-priority technical debt in the synthesis and is not tied to the most consequential feedback: route continuity, dispatch freshness, or confidence in day-to-day operations. It may still help some new users, but based on the available evidence it should not lead the strategic initiative. “Zero strategic weight” here means low relative priority for this crisis, not that the feature has no user value.
+
+- **V3 vs your Step 1 baseline — what changed, and was it your PM knowledge that forced usefulness?:** The Step 1 baseline framed the problem mainly as administrative burden and an unintuitive, cumbersome product, with coordinators exporting work to spreadsheets or considering leaner rivals. The later synthesis sharpened the problem: the most urgent evidence is operational trust—routes can be lost, dispatch changes arrive late, offline route access is weak, and proof-of-delivery uploads can fail—so frontline teams use paper, calls, and messaging as backups. Usability remains important, but the refined hook centers on reliability and timely information because these directly affect execution and contribute to adoption and renewal risk. This prioritization uses PM judgment to connect and rank the evidence; it is not a claim that PM knowledge supplied missing user facts. Frequency and impact rankings are qualitative, not measured counts, and the documents do not define what “V3” specifically refers to.
