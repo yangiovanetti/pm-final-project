@@ -32,7 +32,7 @@ Friction: App is not reliable due to crash for long route, offline connectivity 
 - **Problem you are solving , one sentence describing the specific friction this initiative removes:** App reliability for drivers to ensure route and action update on-time and instantly.
 - **Strategic outcome , what behaviour change do you expect, and how does it map to retention / revenue / churn?:** Increase of efficiency with less time lost with workaround.
 - **Primary success metric (initiative signal) , the leading indicator that tells you the gap is closing:** In-app route completion rate: % of assigned routes drivers complete in the app without switching to a manual process.
-- **Guardrail metric (product signal) , the metric that must NOT drop; it protects your existing base:** Existing-customer renewal rate
+- **Guardrail metric (product signal) , the metric that must NOT drop; it protects your existing base:** Crash-free route completion rate — the percentage of started routes completed without the app crashing.
 - **Decision window , how much time or data before you scale, pivot, or kill? minimum threshold to proceed?:** 12-week pilot before deciding to scale, pivot, or stop. 
 
 Before launch: Capture a 2-week baseline for route crashes, offline route access, dispatch-update delays, and existing-customer renewals.
