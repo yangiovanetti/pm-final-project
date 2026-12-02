@@ -3,7 +3,8 @@
 ## Pre-work · Hypothesis check
 - **Role , who you are solving for (from M2):** Frontline driver
 - **Goal , what this user is ultimately trying to achieve:** Complete the route and keep delivery information accurate, including when connectivity is weak.
-- **Friction / moment of misery , the specific pain blocking their goal:** 1. Core actions can be hard to find; long Android stop lists can crash mid-route.
+- **Friction / moment of misery , the specific pain blocking their goal:**
+1. Core actions can be hard to find; long Android stop lists can crash mid-route.
 2. Offline mode may not make stop lists available, leaving rural drivers without route information.
 3. Route reassignments can take 8–15 minutes to reach drivers, without a push notification.
 4. Completion takes multiple taps; proof-of-delivery uploads can fail silently on weak connections.
