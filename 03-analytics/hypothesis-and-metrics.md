@@ -30,7 +30,7 @@ Goal: Complete the route and keep delivery information accurate, including when 
 Friction: App is not reliable due to crash for long route, offline connectivity issue, long route update, and task completion failure
 - **Problem you are solving , one sentence describing the specific friction this initiative removes:** App reliability for drivers to ensure route and action update on-time and instantly.
 - **Strategic outcome , what behaviour change do you expect, and how does it map to retention / revenue / churn?:** Increase of efficiency with less time lost with workaround.
-- **Primary success metric (initiative signal) , the leading indicator that tells you the gap is closing:** Increase of CSAT for scheduling
+- **Primary success metric (initiative signal) , the leading indicator that tells you the gap is closing:** In-app route completion rate: % of assigned routes drivers complete in the app without switching to a manual process.
 - **Guardrail metric (product signal) , the metric that must NOT drop; it protects your existing base:** Existing-customer renewal rate
 - **Decision window , how much time or data before you scale, pivot, or kill? minimum threshold to proceed?:** 12-week pilot before deciding to scale, pivot, or stop. 
 
