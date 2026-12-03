@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f5f7fb" />
+<title>RouteLogic Velocity · Driver Alerts Prototype</title>
+<style>
+:root{--ink:#172033;--muted:#6b7588;--line:#e6eaf0;--bg:#f4f6fa;--blue:#315cf5;--blue-dark:#2448ca;--green:#13836f;--red:#ba3c4e;--amber:#a26710;--shadow:0 10px 28px rgba(21,34,60,.08)}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button{font:inherit;cursor:pointer}.app{max-width:1100px;margin:auto;padding:26px 22px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.03em}.logo{height:36px;width:36px;border-radius:11px;background:linear-gradient(145deg,#4f72ff,#3550ce);color:#fff;display:grid;place-items:center;font-size:17px;font-weight:900;box-shadow:0 6px 15px #315cf533}.brand small{display:block;color:#7c879a;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}.prototype-pill{border:1px solid #dce2eb;background:#fff;color:#657086;padding:6px 10px;border-radius:99px;font-size:11px;font-weight:750}.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:19px;align-items:start}.side,.main{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.side{padding:20px;position:sticky;top:18px}.side h2{font-size:15px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted)}.driver{margin-top:18px;padding:13px;border:1px solid var(--line);border-radius:13px;background:#fbfcfe;display:flex;gap:10px;align-items:center}.avatar{width:38px;height:38px;display:grid;place-items:center;background:#e9edff;color:#3451c5;font-weight:850;border-radius:12px}.driver strong{display:block;font-size:13px}.driver span{color:var(--muted);font-size:11px}.net{margin-top:16px;padding:13px;border-radius:13px;background:#f7f8fb;border:1px solid var(--line)}.netline{display:flex;align-items:center;justify-content:space-between;gap:10px}.netlabel{font-size:12px;font-weight:750}.switch{border:0;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:800;background:#e8edf4;color:#596579}.switch.online{background:#e4f6f0;color:#0c745e}.switch.offline{background:#fff0ed;color:#b33a2b}.net p{font-size:11px;color:var(--muted);margin:8px 0 0;line-height:1.45}.mini-title{margin:21px 0 8px;text-transform:uppercase;letter-spacing:.1em;font-size:10px;color:#929bad;font-weight:850}.route-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eef1f5;font-size:12px}.route-row:last-child{border:0}.route-row span{color:var(--muted)}.main{overflow:hidden}.mainhead{padding:22px 24px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:15px}.kicker{font-size:10px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:#79859a}.mainhead h1{font-size:23px;line-height:1.2;letter-spacing:-.035em;margin:5px 0}.mainhead p{margin:0;color:var(--muted);font-size:13px}.route-badge{flex:none;border-radius:10px;background:#eef2ff;color:#334fcb;padding:7px 10px;font-size:11px;font-weight:850}.tabs{display:flex;padding:0 24px;border-bottom:1px solid var(--line);gap:20px}.tab{border:0;background:transparent;color:#858fa1;padding:13px 2px 11px;font-weight:750;font-size:12px;border-bottom:2px solid transparent}.tab.active{color:var(--blue);border-color:var(--blue)}.content{padding:24px;min-height:410px}.statusbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.status{font-size:12px;font-weight:800;display:flex;align-items:center;gap:7px}.status:before{content:"";width:8px;height:8px;border-radius:50%;background:#25a47e}.status.off:before{background:#de6a4b}.time{font-size:11px;color:#8490a2}.route-summary{display:flex;justify-content:space-between;align-items:center;padding:15px 16px;border:1px solid var(--line);border-radius:14px;background:#fbfcfe;margin-bottom:15px}.route-summary strong{display:block;font-size:14px}.route-summary small{color:var(--muted);font-size:11px}.version{background:#f0f3f7;border-radius:8px;padding:5px 8px;color:#596579;font-weight:800;font-size:11px}.alert{border:1px solid #cbd7ff;background:#f5f7ff;border-radius:15px;padding:18px;margin:15px 0}.alert.offline{border-color:#f1d2b9;background:#fff9f2}.alert-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.alert-label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:850;color:#2b48bd}.alert.offline .alert-label{color:#9a6212}.bell{width:30px;height:30px;border-radius:10px;background:#e7ecff;display:grid;place-items:center;font-size:15px}.alert h3{font-size:16px;letter-spacing:-.02em;margin:12px 0 3px}.alert p{color:#5f6b80;font-size:12px;margin:0}.alert-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.primary,.secondary,.quiet{border:0;border-radius:10px;padding:10px 14px;font-size:12px;font-weight:800}.primary{background:var(--blue);color:white;box-shadow:0 5px 12px #315cf52b}.primary:hover{background:var(--blue-dark)}.secondary{background:white;border:1px solid #dce2eb;color:#3f4a5d}.quiet{background:transparent;color:#6d778a}.notice{border:1px solid #dce9e5;background:#f5fbf9;color:#3e645a;border-radius:12px;padding:12px 14px;font-size:12px;margin-top:15px}.notice.warn{border-color:#f1dec5;background:#fffaf3;color:#82591c}.empty{padding:36px 18px;text-align:center;border:1px dashed #d9e0ea;border-radius:14px;color:var(--muted)}.empty b{display:block;color:#344054;margin-bottom:3px}.stops{margin-top:18px}.stophead{display:flex;justify-content:space-between;font-size:11px;color:#778297;font-weight:750;padding:0 3px 7px}.stop{padding:11px 12px;border:1px solid #edf0f4;border-radius:11px;margin-top:7px;display:flex;align-items:center;gap:11px}.stopnum{height:25px;width:25px;border-radius:8px;background:#eef2f7;display:grid;place-items:center;color:#647087;font-size:11px;font-weight:850}.stop.current .stopnum{background:#e6edff;color:#3155df}.stop strong{font-size:12px;display:block}.stop small{font-size:10px;color:#8892a4}.stopstate{margin-left:auto;font-size:10px;color:#8690a2}.confirm{border:1px solid #cce9df;background:#f4fbf8;border-radius:15px;padding:20px;margin-bottom:15px}.check{height:36px;width:36px;border-radius:50%;background:#dff3ea;color:#13836f;display:grid;place-items:center;font-size:21px;font-weight:900}.confirm h2{font-size:18px;margin:11px 0 3px}.confirm p{color:#687488;font-size:12px;margin:0}.eventbox{margin-top:18px;border-radius:13px;background:#f7f8fb;border:1px solid var(--line);padding:13px}.eventbox h3{font-size:11px;margin:0 0 8px}.event{font-size:11px;color:#626f83;padding:4px 0;display:flex;justify-content:space-between;gap:10px}.event b{color:#344054;font-weight:700}.event time{color:#929bad}.controls{border-top:1px solid var(--line);background:#fcfdff;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.controls-label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:850;color:#929bad}.control-actions{display:flex;gap:8px;flex-wrap:wrap}.smallbtn{border:1px solid #dfe4ec;background:#fff;border-radius:9px;padding:8px 11px;color:#4d596e;font-size:11px;font-weight:750}.smallbtn:hover{border-color:#aebcfb;color:#3155df}.footnote{margin:13px 2px 0;color:#8a94a5;font-size:10px}.toast{position:fixed;right:22px;bottom:20px;background:#172033;color:white;padding:11px 15px;border-radius:11px;box-shadow:var(--shadow);font-size:12px;animation:fade 3s forwards;z-index:5}@keyframes fade{0%,75%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(8px)}}
+.mapcard{margin:15px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}.maphead{padding:12px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #edf0f4}.maphead strong{font-size:12px}.maphead span{font-size:10px;color:#8a94a5}.mockmap{height:190px;position:relative;background:#edf3ed;overflow:hidden}.mockmap svg{width:100%;height:100%;display:block}.maplegend{display:flex;gap:14px;padding:9px 13px;color:#697589;font-size:10px}.maplegend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.podbox{margin-top:17px;border:1px solid var(--line);border-radius:14px;padding:15px;background:#fbfcfe}.podhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.podhead strong{font-size:13px}.podhead p{margin:3px 0 0;color:var(--muted);font-size:11px}.podtag{border-radius:99px;background:#f1f4f8;color:#758095;padding:4px 8px;font-size:9px;font-weight:850;white-space:nowrap}.uploadrow{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:13px}.filelabel{display:inline-flex;align-items:center;gap:7px;border:1px solid #dce2eb;border-radius:9px;background:#fff;color:#46536a;padding:8px 11px;font-size:11px;font-weight:750;cursor:pointer}.filelabel input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}.filename{font-size:10px;color:#748095;overflow-wrap:anywhere}.podpreview{margin-top:11px;max-width:180px;max-height:115px;border-radius:9px;border:1px solid var(--line);display:block}.podstatus{font-size:10px;color:#738095;margin-top:8px}.podstatus.success{color:#117760;font-weight:750}.podnote{font-size:9px;color:#929bad;margin-top:8px}
+@media(max-width:760px){.app{padding:16px 12px 30px}.layout{grid-template-columns:1fr}.side{position:static}.side .mini-title,.side .route-row{display:none}.driver{margin-top:12px}.net{margin-top:10px}.mainhead{padding:18px}.tabs{padding:0 18px}.content{padding:18px;min-height:390px}.controls{padding:13px 18px}.route-badge{font-size:10px}.mainhead h1{font-size:20px}}@media(max-width:430px){.prototype-pill{display:none}.mainhead{display:block}.route-badge{display:inline-block;margin-top:11px}.alert-actions button{flex:1}.top{margin-bottom:13px}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.development.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.development.js"></script>
+<script>
+const h=React.createElement;
+function App(){
+  const [online,setOnline]=React.useState(true);
+  const [version,setVersion]=React.useState(1);
+  const [alert,setAlert]=React.useState(null);
+  const [view,setView]=React.useState('route');
+  const [events,setEvents]=React.useState([]);
+  const [toast,setToast]=React.useState('');
+  const [openedFromAlert,setOpenedFromAlert]=React.useState(false);
+  const [podFile,setPodFile]=React.useState(null);
+  const [podPreview,setPodPreview]=React.useState('');
+  const [podStatus,setPodStatus]=React.useState('');
+  const stamp=()=>new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+  function notify(msg){setToast(msg);window.setTimeout(()=>setToast(''),2800)}
+  function addEvent(type,detail){setEvents(prev=>[{type,detail,time:stamp()},...prev].slice(0,5))}
+  function simulateChange(){
+    const next=version+1;
+    setVersion(next);
+    if(online){
+      const item={id:Date.now(),version:next,time:stamp(),status:'new'};
+      setAlert(item);addEvent('Alert sent','Route update v'+next);setView('route');setOpenedFromAlert(false);
+      notify('Route-change alert sent to assigned driver.');
+    }else{
+      setAlert(null);setView('route');setOpenedFromAlert(false);
+      notify('Route changed, but driver is offline — no alert sent.');
+    }
+  }
+  function openAlert(){
+    if(!online){notify('Offline — alert delivery and route freshness cannot be confirmed.');return;}
+    if(!alert){notify('No route updates.');return;}
+    setAlert({...alert,status:'opened'});addEvent('Alert opened','Opened current route v'+version);setView('confirmation');setOpenedFromAlert(true);
+  }
+  function goRoute(){setView('route');setOpenedFromAlert(false)}
+  function choosePod(e){
+    const f=e.target.files&&e.target.files[0];
+    if(!f)return;
+    if(!f.type.startsWith('image/')){setPodFile(null);setPodPreview('');setPodStatus('Choose an image file for proof of delivery.');return;}
+    setPodFile(f);setPodPreview(URL.createObjectURL(f));setPodStatus('Ready to submit · stored only in this browser preview.');
+  }
+  function submitPod(){
+    if(!podFile){setPodStatus('Choose a photo before submitting.');return;}
+    setPodStatus('Proof recorded in prototype · not sent to a server.');
+    addEvent('POD recorded',podFile.name);notify('Proof of delivery recorded in this prototype.');
+  }
+  const tab=(id,label)=>h('button',{key:id,className:'tab '+(view===id?'active':''),onClick:()=>setView(id)},label);
+  const currentAlert=alert&&alert.version===version;
+  const alertCard=alert? h('div',{className:'alert '+(!online?'offline':'')},
+    h('div',{className:'alert-top'},h('div',{className:'alert-label'},h('span',{className:'bell','aria-hidden':'true'},'↻'),online?'ROUTE UPDATE':'DELIVERY UNAVAILABLE'),h('span',{className:'time'},'Today · '+alert.time)),
+    h('h3',null,online?'Your route has changed':'You are offline'),
+    h('p',null,online?'Dispatch updated your assigned route. Open it to view the latest instructions.':'Alert delivery and route freshness cannot be confirmed while offline.'),
+    h('div',{className:'alert-actions'},h('button',{className:'primary',onClick:openAlert,disabled:!online},online?'Open latest route':'Unavailable'),h('button',{className:'quiet',onClick:()=>{setAlert(null);notify('Alert dismissed.')}},'Dismiss'))
+  ): h('div',{className:'empty'},h('b',null,'No route updates'),online?'You’re viewing the latest route on this device.':'You are offline. New route updates cannot be confirmed.');
+  const mockMap=h('section',{className:'mapcard','aria-label':'Mock route map'},
+    h('div',{className:'maphead'},h('strong',null,'Route preview'),h('span',null,'Illustrative map · not for navigation')),
+    h('div',{className:'mockmap'},h('svg',{viewBox:'&lt;PHONE_NUMBER&gt;',role:'img','aria-label':'Illustrative route with three stops'},
+      h('rect',{width:'700',height:'220',fill:'#edf3ed'}),
+      h('path',{d:'M-20 48 C100 18 165 82 267 51 S455 22 720 62',fill:'none',stroke:'#fff',strokeWidth:'23'}),
+      h('path',{d:'M-20 48 C100 18 165 82 267 51 S455 22 720 62',fill:'none',stroke:'#d7dfd6',strokeWidth:'2'}),
+      h('path',{d:'M30 198 C120 160 155 172 230 128 S335 104 404 145 530 183 710 117',fill:'none',stroke:'#fff',strokeWidth:'19'}),
+      h('path',{d:'M30 198 C120 160 155 172 230 128 S335 104 404 145 530 183 710 117',fill:'none',stroke:'#d7dfd6',strokeWidth:'2'}),
+      h('path',{d:'M93 205 C140 165 164 161 222 127 S334 98 398 140 508 168 600 126',fill:'none',stroke:'#315cf5',strokeWidth:'5',strokeLinecap:'round',strokeDasharray:'1 0'}),
+      h('circle',{cx:'95',cy:'202',r:'12',fill:'#315cf5',stroke:'#fff',strokeWidth:'4'}),h('text',{x:'95',y:'206',fill:'#fff',fontSize:'10',fontWeight:'700',textAnchor:'middle'},'1'),
+      h('circle',{cx:'222',cy:'127',r:'11',fill:'#fff',stroke:'#315cf5',strokeWidth:'4'}),h('text',{x:'222',y:'131',fill:'#315cf5',fontSize:'10',fontWeight:'700',textAnchor:'middle'},'2'),
+      h('circle',{cx:'398',cy:'140',r:'11',fill:'#fff',stroke:'#315cf5',strokeWidth:'4'}),h('text',{x:'398',y:'144',fill:'#315cf5',fontSize:'10',fontWeight:'700',textAnchor:'middle'},'3'),
+      h('circle',{cx:'600',cy:'126',r:'11',fill:'#fff',stroke:'#315cf5',strokeWidth:'4'}),h('text',{x:'600',y:'130',fill:'#315cf5',fontSize:'10',fontWeight:'700',textAnchor:'middle'},'4'),
+      h('text',{x:'36',y:'34',fill:'#8b9a8d',fontSize:'10'},'NORTH DISTRICT'),h('text',{x:'490',y:'195',fill:'#8b9a8d',fontSize:'10'},'RIVER PARK'))),
+    h('div',{className:'maplegend'},h('span',null,h('i',{style:{background:'#315cf5'}}),'Assigned route'),h('span',null,h('i',{style:{background:'#fff',border:'2px solid #315cf5'}}),'Stops')));
+  const podSection=h('section',{className:'podbox'},
+    h('div',{className:'podhead'},h('div',null,h('strong',null,'Proof of delivery'),h('p',null,'Attach a delivery photo to this stop. Prototype only; nothing is uploaded externally.')),h('span',{className:'podtag'},'LOCAL DEMO')),
+    h('div',{className:'uploadrow'},h('label',{className:'filelabel'},'＋ Choose photo',h('input',{type:'file',accept:'image/*','aria-label':'Choose proof-of-delivery image',onChange:choosePod})),h('span',{className:'filename'},podFile?podFile.name:'No photo selected'),h('button',{className:'smallbtn',type:'button',onClick:submitPod},'Record POD')),
+    podPreview?h('img',{className:'podpreview',src:podPreview,alt:'Selected proof-of-delivery image preview'}):null,
+    podStatus?h('div',{className:'podstatus '+(podStatus.startsWith('Proof recorded')?'success':''),role:'status'},podStatus):null,
+    h('div',{className:'podnote'},'Image stays in this page session; upload is simulated and does not persist.'));
+  let body;
+  if(view==='route'){
+    body=h(React.Fragment,null,
+      h('div',{className:'statusbar'},h('div',{className:'status '+(!online?'off':'')},online?'Online · Route current':'Offline · Updates unconfirmed'),h('div',{className:'time'},'Last checked '+(online?'just now':'before connection loss'))),
+      h('div',{className:'route-summary'},h('div',null,h('strong',null,'Assigned route · RT-2048'),h('small',null,'Today · 8 stops · Driver: Jordan Lee')),h('span',{className:'version'},'Route v'+version)),
+      alertCard,
+      mockMap,
+      h('div',{className:'stops'},h('div',{className:'stophead'},h('span',null,'ROUTE OVERVIEW'),h('span',null,'Preview data')), ...['Stop 1 · Northside Supply','Stop 2 · Market Street','Stop 3 · Riverside Depot'].map((s,i)=>h('div',{className:'stop '+(i===0?'current':''),key:i},h('span',{className:'stopnum'},String(i+1)),h('div',null,h('strong',null,s),h('small',null,i===0?'Next stop · Preview only':'On assigned route')),h('span',{className:'stopstate'},i===0?'NEXT':'UPCOMING')))),
+      podSection
+    );
+  } else if(view==='confirmation'){
+    body=h(React.Fragment,null,
+      h('div',{className:'statusbar'},h('div',{className:'status '+(!online?'off':'')},online?'Current route loaded':'Offline · Freshness unconfirmed'),h('div',{className:'time'},'Route v'+version)),
+      h('div',{className:'confirm'},h('div',{className:'check'},'✓'),h('h2',null,openedFromAlert?'Latest route opened':'Assigned route'),h('p',null,openedFromAlert?'You are viewing the latest route version currently available in this prototype.':'Current route details are shown below.'),h('div',{className:'alert-actions'},h('button',{className:'secondary',onClick:goRoute},'Back to route'))),
+      h('div',{className:'route-summary'},h('div',null,h('strong',null,'Assigned route · RT-2048'),h('small',null,'8 stops · Preview data only')),h('span',{className:'version'},'Route v'+version)),
+      !online?h('div',{className:'notice warn'},'Offline: route freshness cannot be confirmed. This prototype does not provide offline route access.'):h('div',{className:'notice'},'Route is current in the prototype. Stop details are sample content and are not production directions.'),
+      h('div',{className:'eventbox'},h('h3',null,'Prototype event log'),events.length?events.map((e,i)=>h('div',{className:'event',key:i},h('span',null,h('b',null,e.type),': '+e.detail),h('time',null,e.time))):h('div',{className:'event'},'No alert events yet'))
+    );
+  } else {
+    body=h(React.Fragment,null,
+      h('div',{className:'statusbar'},h('div',{className:'status '+(!online?'off':'')},online?'Alert preview':'Offline · No alert delivery'),h('div',{className:'time'},alert?'Today · '+alert.time:'No update')),alertCard,
+      h('div',{className:'notice warn'},'Lock-screen privacy: notification preview contains no stop names, addresses, or sensitive route details.'),
+      h('div',{className:'eventbox'},h('h3',null,'Prototype event log'),events.length?events.map((e,i)=>h('div',{className:'event',key:i},h('span',null,h('b',null,e.type),': '+e.detail),h('time',null,e.time))):h('div',{className:'event'},'No alert events yet'))
+    );
+  }
+  return h('div',{className:'app'},
+    h('div',{className:'top'},h('div',{className:'brand'},h('div',{className:'logo'},'R'),h('div',null,'RouteLogic Velocity',h('small',null,'Driver experience prototype'))),h('span',{className:'prototype-pill'},'HIGH-FIDELITY PROTOTYPE · MOCK DATA')),
+    h('div',{className:'layout'},
+      h('aside',{className:'side'},h('h2',null,'Your workday'),h('div',{className:'sub'},'A focused view of your assigned route.'),h('div',{className:'driver'},h('div',{className:'avatar'},'JL'),h('div',null,h('strong',null,'Jordan Lee'),h('span',null,'Frontline driver · Account 01'))),h('div',{className:'net'},h('div',{className:'netline'},h('span',{className:'netlabel'},'Connection'),h('button',{className:'switch '+(online?'online':'offline'),onClick:()=>{setOnline(!online);notify(!online?'Connection restored in prototype.':'Offline mode simulated.');}},online?'● Online':'● Offline')),h('p',null,online?'Mock connection. Toggle offline to test unavailable alert delivery.':'Offline simulated. New push alerts are not delivered in this prototype.')),h('div',{className:'mini-title'},'Route at a glance'),...['Assigned route|RT-2048','Current version|v'+version,'Stops|8 total','Next stop|Preview only'].map((x,i)=>{const a=x.split('|');return h('div',{className:'route-row',key:i},h('span',null,a[0]),h('b',null,a[1]))})),
+      h('section',{className:'main'},h('div',{className:'mainhead'},h('div',null,h('div',{className:'kicker'},'Today · Assigned route'),h('h1',null,view==='confirmation'?'Route updated':'Stay on the right route'),h('p',null,'Route changes are surfaced here so you can act on the latest instructions.')),h('span',{className:'route-badge'},'RT-2048 · v'+version)),h('nav',{className:'tabs','aria-label':'Prototype screens'},tab('route','1 · Assigned Route'),tab('alert','2 · Route Change Alert'),tab('confirmation','3 · Updated Route')),h('div',{className:'content'},body),h('div',{className:'controls'},h('div',null,h('div',{className:'controls-label'},'Demo controls'),h('div',{className:'sub'},'Simulate route updates · mock only')),h('div',{className:'control-actions'},h('button',{className:'smallbtn',onClick:simulateChange},'↻ Simulate route change'),h('button',{className:'smallbtn',onClick:()=>{setAlert(null);setVersion(1);setEvents([]);setView('route');setOpenedFromAlert(false);notify('Prototype reset.');}},'Reset demo')))),
+    ),
+    h('p',{className:'footnote'},'Prototype only: map is illustrative; POD preview stays local and is not uploaded. No live push, dispatch integration, backend, login, or offline route storage. Do not use sample route information for navigation.'),
+    toast?h('div',{className:'toast',role:'status'},toast):null
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+</script>
+</body>
+</html>
